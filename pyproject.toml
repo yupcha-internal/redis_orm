@@ -1,0 +1,96 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "redis_orm"
+version = "1.0.1"
+description = "High-performance Redis ORM with RediSearch support for complex queries and indexing"
+authors = [
+    { name = "Yupcha", email = "contact@yupcha.com" }
+]
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.8"
+keywords = [
+    "redis",
+    "orm",
+    "redisearch",
+    "database",
+    "nosql",
+    "search",
+    "indexing",
+]
+
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Database",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+
+dependencies = ["redis>=4.0.0"]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "pytest-redis>=3.0",
+    "black>=23.0",
+    "ruff>=0.1.0",
+    "mypy>=1.0",
+    "types-redis",
+]
+async = ["redis[hiredis]>=5.0.0"]
+
+[project.urls]
+Homepage = "https://github.com/yupcha-internal/redis_orm"
+Repository = "https://github.com/yupcha-internal/redis_orm"
+Documentation = "https://github.com/yupcha-internal/redis_orm/blob/main/docs"
+Issues = "https://github.com/yupcha-internal/redis_orm/issues"
+Changelog = "https://github.com/yupcha-internal/redis_orm/blob/main/CHANGELOG.md"
+
+[tool.setuptools]
+packages = ["redis_orm"]
+
+[tool.setuptools.package-data]
+redis_orm = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
+addopts = "-v --cov=redis_orm --cov-report=term-missing"
+
+[tool.black]
+line-length = 100
+target-version = ['py38', 'py39', 'py310', 'py311', 'py312']
+
+[tool.ruff]
+line-length = 100
+target-version = "py38"
+
+[tool.mypy]
+python_version = "3.8"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false
+
+[tool.uv.workspace]
+members = [
+    ".",
+]
+
+[tool.uv.sources]
+redis-orm = { workspace = true }
+
+[dependency-groups]
+dev = [
+    "redis-orm",
+]

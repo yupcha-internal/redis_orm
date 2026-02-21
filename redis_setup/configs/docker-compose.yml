@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  redis_orm:
+    image: redis/redis-stack-server:latest
+    container_name: redis_orm-dev
+    ports:
+      - "6379:6379"
+    environment:
+      - REDIS_ARGS=--loadmodule /opt/redis-stack/lib/redisearch.so
+    volumes:
+      - redis_orm-data:/data
+      - ./redis.conf.template:/usr/local/etc/redis/redis.conf
+    command: redis-server /usr/local/etc/redis/redis.conf
+    restart: unless-stopped
+
+volumes:
+  redis_orm-data:

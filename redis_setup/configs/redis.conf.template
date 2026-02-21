@@ -1,0 +1,52 @@
+# RediSearch Module
+loadmodule /opt/redis-serve/lib/redisearch_8.2.2.so
+
+# Security
+requirepass ${REDIS_PASSWORD:-your_secure_password}
+bind 0.0.0.0 -::1
+protected-mode yes
+
+# Networking
+port ${REDIS_PORT:-6379}
+tcp-backlog 511
+timeout 0
+tcp-keepalive 300
+
+# General
+daemonize no
+supervised auto
+databases 16
+
+# Persistence
+dir ${REDIS_DATA_DIR:-/var/lib/redis}
+dbfilename ${REDIS_DB_NAME:-redis_orm.rdb}
+save 3600 1000
+save 300 100
+save 60 10000
+
+rdbcompression yes
+rdbchecksum yes
+
+# Append Only File
+appendonly no
+appendfilename "appendonly.aof"
+appendfsync everysec
+
+# Logging
+loglevel notice
+logfile ""
+
+# Performance
+maxmemory ${REDIS_MAX_MEMORY:-2gb}
+maxmemory-policy allkeys-lru
+
+# Additional Settings
+stop-writes-on-bgsave-error yes
+replica-serve-stale-data yes
+replica-read-only yes
+repl-diskless-sync yes
+repl-diskless-sync-delay 5
+lazyfree-lazy-eviction no
+lazyfree-lazy-expire no
+lazyfree-lazy-server-del no
+disable-thp yes
